@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather &amp; Movie Search App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <h1>🌦️ Weather &amp; 🎬 Movie Search</h1>
+    <p class="subtitle">A two-in-one app built with vanilla JavaScript &amp; public APIs</p>
+
+    <!-- Tab navigation to switch between the two modules -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="weather">Weather App</button>
+      <button class="tab-btn" data-tab="movies">Movie Search</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== WEATHER MODULE ===================== -->
+    <section id="weather" class="tab-panel active">
+      <h2 class="section-title">Weather App</h2>
+
+      <form id="weather-form" class="search-bar">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter a city name (e.g. London)"
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- Status area: loading / error messages -->
+      <div id="weather-status" class="status"></div>
+
+      <!-- Weather result card (filled dynamically by weather.js) -->
+      <div id="weather-result" class="weather-card hidden"></div>
+    </section>
+
+    <!-- ===================== MOVIE MODULE ===================== -->
+    <section id="movies" class="tab-panel">
+      <h2 class="section-title">Movie Search</h2>
+
+      <form id="movie-form" class="search-bar">
+        <input
+          type="text"
+          id="movie-input"
+          placeholder="Enter a movie title (e.g. Inception)"
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- Status area: loading / error messages -->
+      <div id="movie-status" class="status"></div>
+
+      <!-- Movie results grid (filled dynamically by movies.js) -->
+      <div id="movie-result" class="movie-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER / ABOUT ===================== -->
+  <footer class="app-footer">
+    <p><strong>Harsh Mane</strong></p>
+    <p>Shri Bhagubhai Mafatlal Polytechnic and College of Engineering</p>
+    <p>GitHub: <a href="https://github.com/Proacoder" target="_blank" rel="noopener">Proacoder</a></p>
+  </footer>
+
+  <!-- Scripts: shared logic first, then the two modules -->
+  <script src="script.js"></script>
+  <script src="weather.js"></script>
+  <script src="movies.js"></script>
+</body>
+</html>
